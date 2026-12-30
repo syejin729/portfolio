@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>오늘끼리</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app-shell" id="app-shell" aria-label="오늘끼리 모바일 앱">
+    <!-- iPhone 17 Pro Status Bar (desktop preview only; hidden on mobile web) -->
+    <div class="status-bar" aria-hidden="true">
+      <span class="status-time">9:41</span>
+      <div class="dynamic-island"></div>
+      <div class="system-indicators">
+        <svg viewBox="0 0 18 15" fill="currentColor"><path d="M1 11h3v4H1zM5.5 8h3v7h-3zM10 5h3v10h-3zM14.5 1h3v14h-3z"/></svg>
+        <svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 5c5-5 13-5 18 0M4 9c3.5-3.5 8.5-3.5 12 0M7.5 13c1.4-1.4 3.6-1.4 5 0"/></svg>
+        <svg viewBox="0 0 28 14" fill="none"><rect x="1" y="1" width="23" height="12" rx="3.2" stroke="currentColor" stroke-width="1.5"/><rect x="3.2" y="3.2" width="18.6" height="7.6" rx="1.5" fill="currentColor"/><rect x="25.2" y="4.5" width="2" height="5" rx="1" fill="currentColor"/></svg>
+      </div>
+    </div>
+
+    <div class="view-viewport">
+      <!-- S01: 활동 발견 (Home) -->
+      <section class="screen is-active" id="screen-s01" aria-label="홈 - 활동 발견"></section>
+
+      <!-- S02: 모임 탐색 (Explore) -->
+      <section class="screen" id="screen-s02" aria-label="모임 탐색"></section>
+
+      <!-- S03: 초대장형 상세 (Invitation Detail) -->
+      <section class="screen" id="screen-s03" aria-label="모임 초대장"></section>
+
+      <!-- S04: 참여 신청 (Apply) -->
+      <section class="screen" id="screen-s04" aria-label="참여 신청"></section>
+
+      <!-- S05: 신청 대기 (Pending Status) -->
+      <section class="screen" id="screen-s05" aria-label="신청 상태"></section>
+
+      <!-- S06: 내 모임 (My Meetups) -->
+      <section class="screen" id="screen-s06" aria-label="내 모임"></section>
+
+      <!-- S07: 채팅 목록 (Chat List) -->
+      <section class="screen" id="screen-s07" aria-label="채팅 목록"></section>
+
+      <!-- S08: 그룹 대화 (Group Chat) -->
+      <section class="screen" id="screen-s08" aria-label="그룹 대화"></section>
+
+      <!-- S09: 참여 티켓 (Today Ticket) -->
+      <section class="screen" id="screen-s09" aria-label="나의 오늘 티켓"></section>
+
+      <!-- S10: 모임 종료 (Wrap-up) -->
+      <section class="screen" id="screen-s10" aria-label="모임 마무리"></section>
+
+      <!-- S11: 모임 만들기 (Create Meetup) -->
+      <section class="screen" id="screen-s11" aria-label="모임 만들기"></section>
+
+      <!-- S12: 모임 관리 (Host Management) -->
+      <section class="screen" id="screen-s12" aria-label="내가 개설한 모임"></section>
+    </div>
+
+    <!-- Persistent Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="하단 내비게이션">
+      <button type="button" class="nav-item is-active" data-nav="s01">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-7h6v7"/></svg>
+        <span>홈</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="s02">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span>탐색</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="s11">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>만들기</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="s07">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4z"/></svg>
+        <span>채팅</span>
+        <span class="nav-badge-dot" id="nav-chat-badge" hidden>0</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="s06">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 8.5h16M8.5 13.5h7M8.5 17h4"/></svg>
+        <span>내 모임</span>
+      </button>
+    </nav>
+
+    <div class="home-indicator" aria-hidden="true"><span></span></div>
+
+    <!-- Reusable Bottom Sheet Container -->
+    <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="sheet-panel" id="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h3 id="sheet-title"></h3>
+          <button type="button" class="icon-btn" id="sheet-close-btn" aria-label="닫기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+        <div class="sheet-footer" id="sheet-footer" hidden></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
